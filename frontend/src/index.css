@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+@custom-variant light (&:where(.light, .light *));
+
+:root {
+  --th-base: #060b18;
+  --th-panel: #0a1020;
+  --th-card: #0e1726;
+  --th-edge: #162033;
+  --th-accent: #22d3ee;
+  --th-gain: #34d399;
+  --th-loss: #fb7185;
+  --th-warn: #fbbf24;
+  --th-t1: #f1f5f9;
+  --th-t2: #cbd5e1;
+  --th-t3: #94a3b8;
+  --th-t4: #64748b;
+  --th-t5: #475569;
+  --th-tint: rgba(255, 255, 255, 0.025);
+  --th-tint-active: rgba(255, 255, 255, 0.05);
+}
+
+:root.light {
+  --th-base: #f1f5f9;
+  --th-panel: #ffffff;
+  --th-card: #ffffff;
+  --th-edge: #e2e8f0;
+  --th-accent: #0891b2;
+  --th-gain: #059669;
+  --th-loss: #e11d48;
+  --th-warn: #d97706;
+  --th-t1: #0f172a;
+  --th-t2: #334155;
+  --th-t3: #64748b;
+  --th-t4: #94a3b8;
+  --th-t5: #cbd5e1;
+  --th-tint: rgba(0, 0, 0, 0.03);
+  --th-tint-active: rgba(0, 0, 0, 0.05);
+}
+
+@theme {
+  --font-sans: 'Outfit', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --color-base: var(--th-base);
+  --color-panel: var(--th-panel);
+  --color-card: var(--th-card);
+  --color-edge: var(--th-edge);
+  --color-accent: var(--th-accent);
+  --color-gain: var(--th-gain);
+  --color-loss: var(--th-loss);
+  --color-warn: var(--th-warn);
+  --color-t1: var(--th-t1);
+  --color-t2: var(--th-t2);
+  --color-t3: var(--th-t3);
+  --color-t4: var(--th-t4);
+  --color-t5: var(--th-t5);
+  --color-tint: var(--th-tint);
+  --color-tint-active: var(--th-tint-active);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--th-edge); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--th-t4); }
+
+/* Staggered entrance */
+@keyframes enter {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.stagger > * {
+  animation: enter 0.3s ease-out both;
+}
+.stagger > :nth-child(1) { animation-delay: 0ms; }
+.stagger > :nth-child(2) { animation-delay: 50ms; }
+.stagger > :nth-child(3) { animation-delay: 100ms; }
+.stagger > :nth-child(4) { animation-delay: 150ms; }
+.stagger > :nth-child(5) { animation-delay: 200ms; }
+.stagger > :nth-child(6) { animation-delay: 250ms; }
+
+/* Tabular monospace */
+.num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
