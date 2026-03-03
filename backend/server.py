@@ -209,7 +209,7 @@ def bars(
     else:
         start = now - timedelta(days=limit * 2)
 
-    req = CryptoBarsRequest(symbol_or_symbols=symbol, timeframe=tf, start=start, limit=limit)
+    req = CryptoBarsRequest(symbol_or_symbols=symbol, timeframe=tf, start=start)
     bar_data = data.get_crypto_bars(req)
     try:
         bar_list = bar_data[symbol]
